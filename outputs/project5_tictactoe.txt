@@ -1,0 +1,66 @@
+Tic-Tac-Toe: minimax with alpha-beta pruning
+X maximizes, O minimizes. A faster win scores better than a slower win.
+
+Position: X can win immediately on the top row.
+ X | X | 3
+-----------
+ O | 5 | 6
+-----------
+ 7 | 8 | 9
+Minimax move: 3  value: 9  nodes: 827
+Alpha-beta move: 3  value: 9  nodes: 97
+Both searches choose the winning move. Alpha-beta visits fewer nodes.
+
+Empty board, X to move, alpha-beta:
+First move: cell 1, value 0, nodes 20865
+Value 0 means perfect play from here ends in a draw.
+
+Sample game: human plays the lowest-numbered free cell, AI plays O.
+Move 1: User plays cell 1
+ X | 2 | 3
+-----------
+ 4 | 5 | 6
+-----------
+ 7 | 8 | 9
+
+Move 2: AI plays cell 5
+ X | 2 | 3
+-----------
+ 4 | O | 6
+-----------
+ 7 | 8 | 9
+
+Move 3: User plays cell 2
+ X | X | 3
+-----------
+ 4 | O | 6
+-----------
+ 7 | 8 | 9
+
+Move 4: AI plays cell 3
+ X | X | O
+-----------
+ 4 | O | 6
+-----------
+ 7 | 8 | 9
+
+Move 5: User plays cell 4
+ X | X | O
+-----------
+ X | O | 6
+-----------
+ 7 | 8 | 9
+
+Move 6: AI plays cell 7
+ X | X | O
+-----------
+ X | O | 6
+-----------
+ O | 8 | 9
+
+Winner: O
+
+Evaluation: 20 games against a random opponent in each seat.
+AI as X: wins 19, draws 1, losses 0
+AI as O: wins 14, draws 6, losses 0
+A perfect player does not lose. Draws are expected when the opponent happens to play well.

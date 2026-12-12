@@ -1,0 +1,75 @@
+Bayesian network: heart-disease risk
+Structure: age, smoking, exercise -> high_bp -> heart_disease
+         age, smoking, exercise ----------> heart_disease
+Inference: exact enumeration and variable elimination (they match).
+These probabilities are a teaching model, not a medical diagnosis.
+
+Evidence: none
+P(heart_disease=yes | evidence) = 0.3430
+P(heart_disease=no  | evidence) = 0.6570
+Baseline with no evidence = 0.3430
+This case is close to the baseline by +0.0000.
+Hidden variables were marginalized with exact inference, not guessed.
+
+Case 1
+Evidence: smoking=yes, exercise=no
+P(heart_disease=yes | evidence) = 0.6209
+P(heart_disease=no  | evidence) = 0.3791
+Baseline with no evidence = 0.3430
+This case is higher than the baseline by +0.2779.
+Why:
+  - Smoking raises heart-disease probability by 0.22 and high blood pressure by 0.20.
+  - No regular exercise adds 0.12 to disease risk and 0.15 to high blood pressure.
+  - Blood pressure was not observed, so the query sums over both blood-pressure states.
+Hidden variables were marginalized with exact inference, not guessed.
+
+Case 2
+Evidence: smoking=no, exercise=yes, age=young, high_bp=no
+P(heart_disease=yes | evidence) = 0.0600
+P(heart_disease=no  | evidence) = 0.9400
+Baseline with no evidence = 0.3430
+This case is lower than the baseline by -0.2830.
+Why:
+  - Younger age lowers the prior risk before other factors are applied.
+  - Not smoking keeps the smoking terms out of both conditional tables.
+  - Regular exercise removes the extra risk attached to inactivity.
+  - Known normal blood pressure removes the largest single disease term.
+
+Case 3
+Evidence: age=senior, smoking=yes, exercise=no, high_bp=yes
+P(heart_disease=yes | evidence) = 0.8800
+P(heart_disease=no  | evidence) = 0.1200
+Baseline with no evidence = 0.3430
+This case is higher than the baseline by +0.5370.
+Why:
+  - Older age raises both blood pressure and heart-disease probability.
+  - Smoking raises heart-disease probability by 0.22 and high blood pressure by 0.20.
+  - No regular exercise adds 0.12 to disease risk and 0.15 to high blood pressure.
+  - Known high blood pressure adds 0.26 directly to disease risk.
+
+Case 4
+Evidence: age=middle, high_bp=yes
+P(heart_disease=yes | evidence) = 0.5563
+P(heart_disease=no  | evidence) = 0.4437
+Baseline with no evidence = 0.3430
+This case is higher than the baseline by +0.2133.
+Why:
+  - Middle age sits between the young and senior risk levels.
+  - Known high blood pressure adds 0.26 directly to disease risk.
+Hidden variables were marginalized with exact inference, not guessed.
+
+Case 5
+Evidence: exercise=yes, smoking=no
+P(heart_disease=yes | evidence) = 0.1899
+P(heart_disease=no  | evidence) = 0.8101
+Baseline with no evidence = 0.3430
+This case is lower than the baseline by -0.1531.
+Why:
+  - Not smoking keeps the smoking terms out of both conditional tables.
+  - Regular exercise removes the extra risk attached to inactivity.
+  - Blood pressure was not observed, so the query sums over both blood-pressure states.
+Hidden variables were marginalized with exact inference, not guessed.
+
+Sample from the brief, evaluated on this network:
+Given: Smoking=Yes, Exercise=No
+P(Disease=Yes) = 0.62

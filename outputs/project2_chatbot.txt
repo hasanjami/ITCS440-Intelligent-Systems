@@ -1,0 +1,55 @@
+University FAQ chatbot
+Rules loaded: 32
+Matching: normalize the text, score patterns and keywords, reply with the best rule.
+
+User: When can I register for courses?
+Bot:  Registration opens on 5th January.
+      (rule: registration_when, score: 27.8)
+
+User: How can I register?
+Bot:  Registration opens on 5th January. Use the student information system: choose courses, check for time conflicts, then confirm before the deadline.
+      (rule: registration_how, score: 15.6)
+
+User: When is registration?
+Bot:  Registration opens on 5th January.
+      (rule: registration_when, score: 15.3)
+
+User: How many credit hours is each course?
+Bot:  Each course is 3 credit hours.
+      (rule: credit_hours, score: 26.3)
+
+User: What is the maximum credit load?
+Bot:  A normal semester load is 12 to 18 credit hours. An overload above 18 needs advisor approval.
+      (rule: max_load, score: 18.8)
+
+User: How do I drop a course?
+Bot:  The add and drop period is the first week of classes. Dropped courses in that week do not appear on the transcript.
+      (rule: add_drop, score: 13.2)
+
+User: Where do I find the exam schedule?
+Bot:  The exam timetable is posted on the college notice page and in the student portal about two weeks before the exam period.
+      (rule: exam_schedule, score: 13.2)
+
+User: What happens if my GPA is low?
+Bot:  A student whose cumulative GPA falls below 2.0 is placed on academic probation and must meet the advisor before the next registration.
+      (rule: probation, score: 12.9)
+
+User: Can I use Blackboard for assignments?
+Bot:  Course materials and assignment uploads are on the e-learning system. Sign in with your university email and password.
+      (rule: elearning, score: 12.8)
+
+User: What time does the library open?
+Bot:  The university library is open Sunday to Thursday, 8:00 to 20:00. A student ID is required to borrow books.
+      (rule: library, score: 12.6)
+
+User: How do I apply for a scholarship?
+Bot:  Scholarship standing depends on the sponsor rules and on keeping the required GPA. A drop below that GPA can pause the award.
+      (rule: scholarship, score: 13.0)
+
+User: Is there parking for students?
+Bot:  Student parking permits are issued by campus services. Park only in the student areas shown on the permit.
+      (rule: parking, score: 12.6)
+
+User: What is the weather on Mars?
+Bot:  I'm not sure about that. Please contact the College of Information Technology administration office.
+      (rule: fallback, score: 0.0)

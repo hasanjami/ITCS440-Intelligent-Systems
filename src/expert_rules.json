@@ -1,0 +1,254 @@
+{
+  "disclaimer": "Teaching expert system only. It is not a substitute for a qualified mechanic.",
+  "questions": {
+    "complaint": {
+      "prompt": "What is the main problem?",
+      "options": ["will_not_start", "stalling", "overheating", "smoke", "brakes", "handling"]
+    },
+    "key_turns": {
+      "prompt": "Does the key turn in the ignition?",
+      "options": ["yes", "no"]
+    },
+    "fuel_smell": {
+      "prompt": "Do you smell fuel around the car?",
+      "options": ["yes", "no"]
+    },
+    "engine_cranks": {
+      "prompt": "Does the engine crank (turn over)?",
+      "options": ["yes", "no"]
+    },
+    "headlights": {
+      "prompt": "How are the headlights?",
+      "options": ["bright", "dim", "off"]
+    },
+    "starter_clicks": {
+      "prompt": "Do you hear a single click when you turn the key?",
+      "options": ["yes", "no"]
+    },
+    "terminals_corroded": {
+      "prompt": "Are the battery terminals corroded?",
+      "options": ["yes", "no"]
+    },
+    "battery_age": {
+      "prompt": "Is the battery more than four years old?",
+      "options": ["old", "new"]
+    },
+    "fuel_gauge": {
+      "prompt": "What does the fuel gauge show?",
+      "options": ["empty", "not_empty"]
+    },
+    "spark_present": {
+      "prompt": "Is there a spark at the plugs?",
+      "options": ["yes", "no"]
+    },
+    "stalls": {
+      "prompt": "Does the engine start and then stall?",
+      "options": ["yes", "no"]
+    },
+    "check_engine": {
+      "prompt": "Is the check-engine light on?",
+      "options": ["yes", "no"]
+    },
+    "coolant": {
+      "prompt": "What is the coolant level when the engine is cold?",
+      "options": ["low", "normal"]
+    },
+    "smoke": {
+      "prompt": "What color is the exhaust smoke?",
+      "options": ["none", "white", "blue", "black"]
+    },
+    "brake_noise": {
+      "prompt": "Do the brakes squeal or grind?",
+      "options": ["yes", "no"]
+    },
+    "brake_pedal": {
+      "prompt": "How does the brake pedal feel?",
+      "options": ["soft", "firm"]
+    },
+    "pulls": {
+      "prompt": "Does the car pull to one side?",
+      "options": ["yes", "no"]
+    },
+    "vibration": {
+      "prompt": "Does the steering vibrate at speed?",
+      "options": ["yes", "no"]
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "priority": 100,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "key_turns", "equals": "no"}],
+      "then": {"attr": "diagnosis", "equals": "The key does not turn. Check the steering lock and the ignition switch before replacing parts."},
+      "because": "A key that will not turn points to the steering lock or the ignition switch."
+    },
+    {
+      "id": "R2",
+      "priority": 95,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "fuel_smell", "equals": "yes"}],
+      "then": {"attr": "diagnosis", "equals": "Fuel smell with a no-start complaint. Stop cranking and inspect for a leak. This can be a fire risk."},
+      "because": "A fuel smell is a safety fact and is handled before electrical tests."
+    },
+    {
+      "id": "R3",
+      "priority": 70,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "engine_cranks", "equals": "no"}, {"attr": "headlights", "equals": "off"}],
+      "then": {"attr": "electrical_power", "equals": "none"},
+      "because": "No crank and dead headlights mean the electrical system is not delivering power."
+    },
+    {
+      "id": "R4",
+      "priority": 80,
+      "if": [{"attr": "electrical_power", "equals": "none"}, {"attr": "terminals_corroded", "equals": "yes"}],
+      "then": {"attr": "diagnosis", "equals": "Battery connection fault. Clean the corroded terminals and retest before replacing the battery."},
+      "because": "Power is absent and the terminals are corroded, so the connection is the first fault."
+    },
+    {
+      "id": "R5",
+      "priority": 75,
+      "if": [{"attr": "electrical_power", "equals": "none"}, {"attr": "terminals_corroded", "equals": "no"}, {"attr": "battery_age", "equals": "old"}],
+      "then": {"attr": "diagnosis", "equals": "The battery is the likely fault. It is old and the car has no electrical power. Test and replace it."},
+      "because": "Power is absent, the terminals are clean, and the battery is old."
+    },
+    {
+      "id": "R6",
+      "priority": 74,
+      "if": [{"attr": "electrical_power", "equals": "none"}, {"attr": "terminals_corroded", "equals": "no"}, {"attr": "battery_age", "equals": "new"}],
+      "then": {"attr": "diagnosis", "equals": "Check the main fuse and the battery ground strap. The battery is new and the terminals are clean, but there is still no power."},
+      "because": "A new battery with clean terminals and no power points to the fuse or the ground."
+    },
+    {
+      "id": "R7",
+      "priority": 68,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "engine_cranks", "equals": "no"}, {"attr": "headlights", "equals": "dim"}],
+      "then": {"attr": "diagnosis", "equals": "The battery is weak. Dim headlights and no crank fit a discharged battery. Charge it and test the alternator."},
+      "because": "Dim lights with no crank are the classic weak-battery pattern."
+    },
+    {
+      "id": "R8",
+      "priority": 67,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "engine_cranks", "equals": "no"}, {"attr": "headlights", "equals": "bright"}, {"attr": "starter_clicks", "equals": "yes"}],
+      "then": {"attr": "diagnosis", "equals": "Starter solenoid fault. The lights are strong but the starter only clicks, so the solenoid is not engaging the motor."},
+      "because": "Bright lights rule out a dead battery, and a single click points to the solenoid."
+    },
+    {
+      "id": "R9",
+      "priority": 66,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "engine_cranks", "equals": "no"}, {"attr": "headlights", "equals": "bright"}, {"attr": "starter_clicks", "equals": "no"}],
+      "then": {"attr": "diagnosis", "equals": "Starter motor or neutral-safety switch. Power is present, but the starter does not click or crank."},
+      "because": "Bright lights and no click mean the starter circuit is not engaging."
+    },
+    {
+      "id": "R10",
+      "priority": 60,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "engine_cranks", "equals": "yes"}, {"attr": "fuel_gauge", "equals": "empty"}],
+      "then": {"attr": "diagnosis", "equals": "The car is out of fuel. The engine cranks and the gauge is empty. Add fuel and retest."},
+      "because": "A cranking engine with an empty gauge is a fuel-level fault, not an electrical one."
+    },
+    {
+      "id": "R11",
+      "priority": 59,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "engine_cranks", "equals": "yes"}, {"attr": "fuel_gauge", "equals": "not_empty"}, {"attr": "spark_present", "equals": "no"}],
+      "then": {"attr": "diagnosis", "equals": "Ignition system fault. The engine cranks and there is fuel, but there is no spark. Check the coil, plugs, and crank sensor."},
+      "because": "Fuel is present and the engine cranks, so missing spark isolates the ignition system."
+    },
+    {
+      "id": "R12",
+      "priority": 58,
+      "if": [{"attr": "complaint", "equals": "will_not_start"}, {"attr": "engine_cranks", "equals": "yes"}, {"attr": "fuel_gauge", "equals": "not_empty"}, {"attr": "spark_present", "equals": "yes"}],
+      "then": {"attr": "diagnosis", "equals": "Fuel-delivery fault. There is spark and the gauge is not empty, so check the pump, filter, and injectors."},
+      "because": "Spark and indicated fuel leave fuel delivery as the remaining no-start cause."
+    },
+    {
+      "id": "R13",
+      "priority": 50,
+      "if": [{"attr": "complaint", "equals": "stalling"}, {"attr": "stalls", "equals": "yes"}, {"attr": "check_engine", "equals": "yes"}],
+      "then": {"attr": "diagnosis", "equals": "Sensor or idle-control fault. The engine stalls and the check-engine light is on. Read the stored codes."},
+      "because": "A stall plus a warning light should be diagnosed from the stored fault code."
+    },
+    {
+      "id": "R14",
+      "priority": 49,
+      "if": [{"attr": "complaint", "equals": "stalling"}, {"attr": "stalls", "equals": "yes"}, {"attr": "check_engine", "equals": "no"}],
+      "then": {"attr": "diagnosis", "equals": "Vacuum leak or low fuel pressure. The engine stalls without a warning light."},
+      "because": "A stall without a warning light points to air or fuel pressure rather than a flagged sensor."
+    },
+    {
+      "id": "R15",
+      "priority": 48,
+      "if": [{"attr": "complaint", "equals": "overheating"}, {"attr": "coolant", "equals": "low"}],
+      "then": {"attr": "diagnosis", "equals": "Coolant leak. Do not open the radiator cap while it is hot, and do not keep driving."},
+      "because": "Overheating with a low coolant level means coolant is being lost."
+    },
+    {
+      "id": "R16",
+      "priority": 47,
+      "if": [{"attr": "complaint", "equals": "overheating"}, {"attr": "coolant", "equals": "normal"}, {"attr": "smoke", "equals": "white"}],
+      "then": {"attr": "diagnosis", "equals": "Possible head-gasket fault. Coolant level looks normal but there is white smoke and overheating."},
+      "because": "White smoke with overheating is the pattern for coolant entering the cylinders."
+    },
+    {
+      "id": "R17",
+      "priority": 46,
+      "if": [{"attr": "complaint", "equals": "overheating"}, {"attr": "coolant", "equals": "normal"}, {"attr": "smoke", "equals": "none"}],
+      "then": {"attr": "diagnosis", "equals": "Thermostat, cooling fan, or water pump. The coolant level is normal and there is no smoke."},
+      "because": "Overheating without coolant loss or smoke points to circulation, not a gasket leak."
+    },
+    {
+      "id": "R18",
+      "priority": 45,
+      "if": [{"attr": "complaint", "equals": "overheating"}, {"attr": "coolant", "equals": "normal"}, {"attr": "smoke", "equals": "blue"}],
+      "then": {"attr": "diagnosis", "equals": "The engine is overheating and burning oil. Check the cooling system and the piston rings or valve seals."},
+      "because": "Blue smoke means oil is burning, and it is happening together with overheating."
+    },
+    {
+      "id": "R19",
+      "priority": 40,
+      "if": [{"attr": "complaint", "equals": "smoke"}, {"attr": "smoke", "equals": "white"}],
+      "then": {"attr": "diagnosis", "equals": "White exhaust smoke. Coolant may be entering the cylinders. Check the head gasket."},
+      "because": "White smoke is the observable sign of coolant in the combustion chamber."
+    },
+    {
+      "id": "R20",
+      "priority": 39,
+      "if": [{"attr": "complaint", "equals": "smoke"}, {"attr": "smoke", "equals": "blue"}],
+      "then": {"attr": "diagnosis", "equals": "Blue exhaust smoke. The engine is burning oil. Check the valve seals and piston rings."},
+      "because": "Blue smoke is produced when oil enters the cylinders."
+    },
+    {
+      "id": "R21",
+      "priority": 38,
+      "if": [{"attr": "complaint", "equals": "smoke"}, {"attr": "smoke", "equals": "black"}],
+      "then": {"attr": "diagnosis", "equals": "Black exhaust smoke. The mixture is too rich. Check the air filter, injectors, and fuel-pressure regulator."},
+      "because": "Black smoke means excess fuel is not being burned."
+    },
+    {
+      "id": "R22",
+      "priority": 90,
+      "if": [{"attr": "complaint", "equals": "brakes"}, {"attr": "brake_noise", "equals": "yes"}, {"attr": "brake_pedal", "equals": "soft"}],
+      "then": {"attr": "diagnosis", "equals": "Unsafe brake hydraulics. A soft pedal with noise can be air or a fluid leak. Do not drive the car."},
+      "because": "Noise plus a soft pedal is a hydraulic brake fault and a safety stop."
+    },
+    {
+      "id": "R23",
+      "priority": 55,
+      "if": [{"attr": "complaint", "equals": "brakes"}, {"attr": "brake_noise", "equals": "yes"}, {"attr": "brake_pedal", "equals": "firm"}],
+      "then": {"attr": "diagnosis", "equals": "Worn brake pads or rotors. The pedal is still firm, so the noise is from the friction parts."},
+      "because": "A firm pedal rules out a hydraulic leak, leaving the pads or rotors."
+    },
+    {
+      "id": "R24",
+      "priority": 36,
+      "if": [{"attr": "complaint", "equals": "handling"}, {"attr": "pulls", "equals": "yes"}],
+      "then": {"attr": "diagnosis", "equals": "Alignment or uneven tyre pressure. The car pulls to one side. Check the pressures, then the alignment."},
+      "because": "A pull to one side is explained by pressure or alignment before wheel balance."
+    },
+    {
+      "id": "R25",
+      "priority": 35,
+      "if": [{"attr": "complaint", "equals": "handling"}, {"attr": "pulls", "equals": "no"}, {"attr": "vibration", "equals": "yes"}],
+      "then": {"attr": "diagnosis", "equals": "Wheel balance or a damaged tyre. The car does not pull, but the steering vibrates at speed."},
+      "because": "Vibration without a pull is the usual wheel-balance pattern."
+    }
+  ]
+}

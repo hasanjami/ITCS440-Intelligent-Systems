@@ -1,0 +1,201 @@
+{
+  "fallback": "I'm not sure about that. Please contact the College of Information Technology administration office.",
+  "rules": [
+    {
+      "id": "greeting",
+      "patterns": ["^(hi|hello|hey|good morning|good afternoon|good evening)\\b"],
+      "keywords": [],
+      "response": "Hello. Ask me about registration, credit hours, exams, fees, or other university services."
+    },
+    {
+      "id": "thanks",
+      "patterns": ["\\b(thank you|thanks|thankyou)\\b"],
+      "keywords": [],
+      "response": "You are welcome. Ask another university question if you need to."
+    },
+    {
+      "id": "registration_when",
+      "patterns": [
+        "\\bwhen\\b.{0,40}\\bregist",
+        "\\bregistration (open|opens|date|dates|start|starts|period|begin|begins)\\b",
+        "\\bregist\\w* for courses\\b"
+      ],
+      "keywords": ["when", "registration", "register"],
+      "response": "Registration opens on 5th January."
+    },
+    {
+      "id": "registration_how",
+      "patterns": ["\\bhow (can|do|to) i regist", "\\bhow (can|do) i enrol", "\\bsteps to regist"],
+      "keywords": ["how", "register", "portal"],
+      "response": "Registration opens on 5th January. Use the student information system: choose courses, check for time conflicts, then confirm before the deadline."
+    },
+    {
+      "id": "credit_hours",
+      "patterns": ["\\bcredit hours\\b", "\\bhow many credit", "\\bcredits per course\\b"],
+      "keywords": ["credit hours", "credits", "credit"],
+      "response": "Each course is 3 credit hours."
+    },
+    {
+      "id": "max_load",
+      "patterns": ["\\b(maximum|max|course load|credit load|how many courses)\\b"],
+      "keywords": ["load", "maximum", "overload"],
+      "response": "A normal semester load is 12 to 18 credit hours. An overload above 18 needs advisor approval."
+    },
+    {
+      "id": "add_drop",
+      "patterns": ["\\badd\\b.{0,20}\\bdrop\\b", "\\bdrop a course\\b", "\\badd a course\\b"],
+      "keywords": ["add", "drop"],
+      "response": "The add and drop period is the first week of classes. Dropped courses in that week do not appear on the transcript."
+    },
+    {
+      "id": "withdrawal",
+      "patterns": ["\\bwithdraw"],
+      "keywords": ["withdrawal", "withdraw"],
+      "response": "You may withdraw from a course before the published withdrawal deadline. A withdrawal is recorded as W and is not included in the GPA."
+    },
+    {
+      "id": "fees",
+      "patterns": ["\\b(tuition|fees|fee payment|how much does)\\b"],
+      "keywords": ["fee", "fees", "tuition", "payment"],
+      "response": "Tuition is charged per credit hour. Pay through the student account before registration is confirmed, or set up the published installment plan."
+    },
+    {
+      "id": "gpa",
+      "patterns": ["\\bgpa\\b", "\\bgrade point\\b"],
+      "keywords": ["gpa", "grade point"],
+      "response": "GPA is the credit-weighted average of grade points. A is 4.0, B is 3.0, C is 2.0, D is 1.0, and F is 0.0."
+    },
+    {
+      "id": "probation",
+      "patterns": ["\\bprobation\\b", "\\bacademic warning\\b", "\\bgpa\\b.{0,24}\\b(low|below)\\b"],
+      "keywords": ["probation", "warning"],
+      "response": "A student whose cumulative GPA falls below 2.0 is placed on academic probation and must meet the advisor before the next registration."
+    },
+    {
+      "id": "prerequisite",
+      "patterns": ["\\bpre ?requisite\\b", "\\brequirement for a course\\b"],
+      "keywords": ["prerequisite", "prerequisites"],
+      "response": "You cannot register for a course until every prerequisite is passed. The student system blocks a course when a prerequisite is missing."
+    },
+    {
+      "id": "final_exam",
+      "patterns": ["\\bfinal exam\\b", "\\bmiss(ed)? (the )?final\\b"],
+      "keywords": ["final", "exam"],
+      "response": "Final exams follow the published timetable. A missed final is excused only with documented evidence accepted by the college."
+    },
+    {
+      "id": "attendance",
+      "patterns": ["\\battendance\\b", "\\babsent\\b", "\\babsence\\b"],
+      "keywords": ["attendance", "absent"],
+      "response": "Students must attend at least 75 percent of the sessions. Falling below that bar can lead to a forced withdrawal from the course."
+    },
+    {
+      "id": "advisor",
+      "patterns": ["\\badvisor\\b", "\\bacademic adviser\\b"],
+      "keywords": ["advisor", "adviser"],
+      "response": "Your academic advisor approves the semester plan. Book a meeting through the college office before registration week."
+    },
+    {
+      "id": "transcript",
+      "patterns": ["\\btranscript\\b"],
+      "keywords": ["transcript"],
+      "response": "Official transcripts are requested from the registration office. Unofficial results are available in the student portal."
+    },
+    {
+      "id": "library",
+      "patterns": ["\\blibrary\\b"],
+      "keywords": ["library"],
+      "response": "The university library is open Sunday to Thursday, 8:00 to 20:00. A student ID is required to borrow books."
+    },
+    {
+      "id": "elearning",
+      "patterns": ["\\belearning\\b", "\\bblackboard\\b", "\\bmoodle\\b"],
+      "keywords": ["elearning", "blackboard", "moodle", "lms"],
+      "response": "Course materials and assignment uploads are on the e-learning system. Sign in with your university email and password."
+    },
+    {
+      "id": "email",
+      "patterns": ["\\buniversity email\\b", "\\bstudent email\\b", "\\bmy email\\b"],
+      "keywords": ["email"],
+      "response": "Your student email is the address the university uses for official notices. Check it during registration and exam weeks."
+    },
+    {
+      "id": "student_id",
+      "patterns": ["\\bstudent id\\b", "\\bid card\\b"],
+      "keywords": ["id card", "student id"],
+      "response": "The student ID card is collected from the admission office after the first registration. Bring it to exams and the library."
+    },
+    {
+      "id": "office_hours",
+      "patterns": ["\\boffice hours\\b", "\\bdepartment office\\b"],
+      "keywords": ["office hours", "department"],
+      "response": "The Computer Science department office is open Sunday to Thursday, 8:00 to 14:00. Lecturer office hours are posted on each course page."
+    },
+    {
+      "id": "graduation",
+      "patterns": ["\\bgraduat"],
+      "keywords": ["graduation", "graduate"],
+      "response": "Graduation requires the program credit total, a cumulative GPA of at least 2.0, and completion of every required course."
+    },
+    {
+      "id": "internship",
+      "patterns": ["\\binternship\\b", "\\btraining semester\\b"],
+      "keywords": ["internship", "training"],
+      "response": "The internship is taken after the prerequisite credit total. Submit the placement form to the college training coordinator before the semester starts."
+    },
+    {
+      "id": "change_major",
+      "patterns": ["\\bchange (my )?major\\b", "\\btransfer (to|major)\\b"],
+      "keywords": ["major", "transfer"],
+      "response": "A change of major is requested at the college office. Approval depends on GPA and available seats, and some courses may not transfer."
+    },
+    {
+      "id": "summer",
+      "patterns": ["\\bsummer (semester|term|course)\\b"],
+      "keywords": ["summer"],
+      "response": "Summer registration opens after the spring exams. The summer load is shorter, usually up to 6 or 9 credit hours."
+    },
+    {
+      "id": "scholarship",
+      "patterns": ["\\bscholarship\\b", "\\bfinancial aid\\b"],
+      "keywords": ["scholarship", "aid"],
+      "response": "Scholarship standing depends on the sponsor rules and on keeping the required GPA. A drop below that GPA can pause the award."
+    },
+    {
+      "id": "parking",
+      "patterns": ["\\bparking\\b"],
+      "keywords": ["parking"],
+      "response": "Student parking permits are issued by campus services. Park only in the student areas shown on the permit."
+    },
+    {
+      "id": "exam_schedule",
+      "patterns": ["\\bexam schedule\\b", "\\bwhen (is|are) (the )?exam"],
+      "keywords": ["schedule", "timetable"],
+      "response": "The exam timetable is posted on the college notice page and in the student portal about two weeks before the exam period."
+    },
+    {
+      "id": "timetable_conflict",
+      "patterns": ["\\btime conflict\\b", "\\bclash\\b", "\\boverlapping (class|course)"],
+      "keywords": ["conflict", "clash"],
+      "response": "The registration system rejects two courses that meet at the same time. Choose another section or ask the advisor about a substitute."
+    },
+    {
+      "id": "incomplete",
+      "patterns": ["\\bincomplete grade\\b", "\\bgrade i\\b"],
+      "keywords": ["incomplete"],
+      "response": "An incomplete grade must be finished by the deadline set by the instructor. If it is not finished, it changes to the grade stated in the course policy."
+    },
+    {
+      "id": "lab_hours",
+      "patterns": ["\\blab hours\\b", "\\bcomputer lab\\b"],
+      "keywords": ["lab"],
+      "response": "Teaching labs follow the section timetable. Open lab hours for coursework are posted on the lab door each week."
+    },
+    {
+      "id": "contact_admin",
+      "patterns": ["\\bcontact (the )?(admin|administration|registrar)\\b", "\\bphone number\\b"],
+      "keywords": ["admin", "registrar", "contact"],
+      "response": "For official letters and registration problems, contact the College of Information Technology administration office during working hours."
+    }
+  ]
+}

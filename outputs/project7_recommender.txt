@@ -1,0 +1,50 @@
+Knowledge-based movie recommender
+Films: 20    Rules: 18
+Scoring is the sum of the weights of the rules that match both the user and the film.
+If two films have the same score, the shorter film is recommended.
+
+Profile: genres=action; duration=short; mood=any; avoid=none
+I recommend "John Wick (2014)".
+Score: 9
+Rules that supported it:
+  - R1: The user asked for action, so action films receive weight.
+  - R2: The user asked for a short film, so films of about 105 minutes or less receive weight.
+  - R3: Action and a short runtime together prefer a short action film.
+Other matches:
+  - Toy Story (1995) (score 2)
+  - A Quiet Place (2018) (score 2)
+
+Profile: genres=sci-fi; duration=long; mood=thoughtful; avoid=none
+I recommend "Blade Runner 2049 (2017)".
+Score: 13
+Rules that supported it:
+  - R7: The user asked for science fiction.
+  - R8: A thoughtful mood prefers films tagged as thoughtful.
+  - R9: The user asked for a long film.
+  - R10: Thoughtful science fiction is preferred when both are requested.
+  - R11: The three science-fiction preferences together select a long, thoughtful science-fiction film.
+Other matches:
+  - Arrival (2016) (score 7)
+  - Inception (2010) (score 4)
+
+Profile: genres=comedy; duration=any; mood=light; avoid=horror
+I recommend "Toy Story (1995)".
+Score: 8
+Rules that supported it:
+  - R4: The user asked for comedy, so comedies receive weight.
+  - R5: A light mood prefers films tagged as light.
+  - R6: Comedy plus a light mood prefers a light comedy.
+Other matches:
+  - The Princess Bride (1987) (score 8)
+  - The Grand Budapest Hotel (2014) (score 8)
+
+Profile: genres=horror; duration=short; mood=any; avoid=none
+I recommend "A Quiet Place (2018)".
+Score: 9
+Rules that supported it:
+  - R2: The user asked for a short film, so films of about 105 minutes or less receive weight.
+  - R12: The user asked for horror.
+  - R13: A short horror request adds weight to every short horror film. The shorter film wins if the scores tie.
+Other matches:
+  - Get Out (2017) (score 9)
+  - The Conjuring (2013) (score 3)

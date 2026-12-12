@@ -1,0 +1,96 @@
+Car-fault expert system
+
+Rules: 25
+
+Control: forward chaining. The engine asks only the fact needed by the closest rule.
+
+
+
+Case: Weak battery
+Teaching expert system only. It is not a substitute for a qualified mechanic.
+
+Facts:
+  complaint = will_not_start
+  key_turns = yes
+  fuel_smell = no
+  engine_cranks = no
+  headlights = dim
+
+Forward chain:
+  R7: IF complaint=will_not_start, engine_cranks=no, headlights=dim
+       THEN diagnosis = The battery is weak. Dim headlights and no crank fit a discharged battery. Charge it and test the alternator.
+       Reason: Dim lights with no crank are the classic weak-battery pattern.
+
+Diagnosis: The battery is weak. Dim headlights and no crank fit a discharged battery. Charge it and test the alternator.
+
+Case: Corroded battery terminals
+Teaching expert system only. It is not a substitute for a qualified mechanic.
+
+Facts:
+  complaint = will_not_start
+  key_turns = yes
+  fuel_smell = no
+  engine_cranks = no
+  headlights = off
+  electrical_power = none
+  terminals_corroded = yes
+
+Forward chain:
+  R3: IF complaint=will_not_start, engine_cranks=no, headlights=off
+       THEN electrical_power = none
+       Reason: No crank and dead headlights mean the electrical system is not delivering power.
+  R4: IF electrical_power=none, terminals_corroded=yes
+       THEN diagnosis = Battery connection fault. Clean the corroded terminals and retest before replacing the battery.
+       Reason: Power is absent and the terminals are corroded, so the connection is the first fault.
+
+Diagnosis: Battery connection fault. Clean the corroded terminals and retest before replacing the battery.
+
+Case: Out of fuel
+Teaching expert system only. It is not a substitute for a qualified mechanic.
+
+Facts:
+  complaint = will_not_start
+  key_turns = yes
+  fuel_smell = no
+  engine_cranks = yes
+  fuel_gauge = empty
+
+Forward chain:
+  R10: IF complaint=will_not_start, engine_cranks=yes, fuel_gauge=empty
+       THEN diagnosis = The car is out of fuel. The engine cranks and the gauge is empty. Add fuel and retest.
+       Reason: A cranking engine with an empty gauge is a fuel-level fault, not an electrical one.
+
+Diagnosis: The car is out of fuel. The engine cranks and the gauge is empty. Add fuel and retest.
+
+Case: Ignition fault
+Teaching expert system only. It is not a substitute for a qualified mechanic.
+
+Facts:
+  complaint = will_not_start
+  key_turns = yes
+  fuel_smell = no
+  engine_cranks = yes
+  fuel_gauge = not_empty
+  spark_present = no
+
+Forward chain:
+  R11: IF complaint=will_not_start, engine_cranks=yes, fuel_gauge=not_empty, spark_present=no
+       THEN diagnosis = Ignition system fault. The engine cranks and there is fuel, but there is no spark. Check the coil, plugs, and crank sensor.
+       Reason: Fuel is present and the engine cranks, so missing spark isolates the ignition system.
+
+Diagnosis: Ignition system fault. The engine cranks and there is fuel, but there is no spark. Check the coil, plugs, and crank sensor.
+
+Case: Unsafe brakes
+Teaching expert system only. It is not a substitute for a qualified mechanic.
+
+Facts:
+  complaint = brakes
+  brake_noise = yes
+  brake_pedal = soft
+
+Forward chain:
+  R22: IF complaint=brakes, brake_noise=yes, brake_pedal=soft
+       THEN diagnosis = Unsafe brake hydraulics. A soft pedal with noise can be air or a fluid leak. Do not drive the car.
+       Reason: Noise plus a soft pedal is a hydraulic brake fault and a safety stop.
+
+Diagnosis: Unsafe brake hydraulics. A soft pedal with noise can be air or a fluid leak. Do not drive the car.

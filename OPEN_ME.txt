@@ -1,0 +1,33 @@
+ITCS440 Intelligent Systems
+University of Bahrain
+Hasan Jawad Ali Abbas
+ID: 202203753
+
+HOW TO OPEN THE SYSTEM
+1. Unzip the folder if it is still zipped.
+2. Double-click OPEN_SYSTEM.bat
+3. On the first run, wait while the libraries install. This happens once.
+4. A menu appears in the PowerShell window.
+5. Type a number from 1 to 8 and press Enter.
+6. Type 0 to exit.
+
+WHAT EACH NUMBER DOES
+1  Heart-disease probability
+2  University questions chatbot
+3  Pathfinding (BFS, DFS, A*)
+4  Car-fault diagnosis
+5  Tic-Tac-Toe against the computer
+6  Course timetable
+7  Movie recommendation
+8  Compare machine-learning models
+9  Run every example and save the results
+0  Exit
+
+IF PYTHON IS MISSING
+Install Python 3.11 or newer from https://www.python.org/downloads/
+During installation, tick "Add python.exe to PATH".
+Then double-click OPEN_SYSTEM.bat again.
+
+REPORT AND SAVED RESULTS
+Written report: report\ITCS440_Report.pdf
+Example runs and figures: outputs\

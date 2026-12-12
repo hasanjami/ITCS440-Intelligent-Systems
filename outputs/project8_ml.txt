@@ -1,0 +1,26 @@
+Breast Cancer Wisconsin (Diagnostic) — model comparison
+Samples: 569    Features: 30    Missing values: 0
+Classes: malignant=212, benign=357
+Split: 455 train / 114 test, stratified, random_state=42
+Preprocessing: StandardScaler is fitted on the training fold only, and only for linear regression, logistic regression, the neural network, and the SVM.
+The decision tree and random forest use the raw measurements because splits do not depend on scale.
+Metrics: accuracy, macro F1, and mean squared error of the predicted probability (or the raw regression score).
+
+Model                   Accuracy  Macro F1       MSE  Train acc.
+Logistic regression       0.9825    0.9812    0.0215      0.9890
+SVM                       0.9825    0.9812    0.0231      0.9824
+Neural network            0.9561    0.9535    0.0349      1.0000
+Random forest             0.9561    0.9526    0.0330      1.0000
+Linear regression         0.9561    0.9521    0.0651      0.9692
+Decision tree             0.9123    0.9075    0.0877      1.0000
+
+Best test macro F1: Logistic regression
+Confusion matrix for Logistic regression (rows are true malignant/benign, columns are predicted):
+  [41, 1]
+  [1, 71]
+
+Reading the table:
+- Logistic regression is the classification form of regression. Plain linear regression is included because the brief asks for a regression model and for MSE.
+- Macro F1 treats malignant and benign equally, so a model cannot look strong by predicting only the larger class.
+- A large gap between train accuracy and test accuracy would show overfitting. Compare the decision tree with the random forest on that gap.
+- These figures describe this train/test split. They are not a medical device and must not be used to diagnose a person.

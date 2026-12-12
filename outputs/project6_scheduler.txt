@@ -1,0 +1,22 @@
+Weekly schedule
+
+ITCS254 Discrete Mathematics -> Monday 08:00 | LH-102 | Dr. Sara | group B
+MATH101 Calculus I -> Monday 08:00 | LH-101 | Dr. Omar | group A
+ITCS333 Web Development -> Monday 10:00 | LH-101 | Dr. Sara | group A, B
+ENGL219 English for IT -> Monday 12:00 | LH-101 | Dr. Noor | group A
+PHYS101 Physics I -> Monday 12:00 | LH-102 | Dr. Huda | group B
+ITCS301 Operating Systems -> Monday 14:00 | LH-101 | Dr. Huda | group A
+ITCS214 Data Structures -> Tuesday 08:00 | LAB-1 | Dr. Ali | group B
+ITCS440 Intelligent Systems -> Tuesday 10:00 | LAB-1 | Dr. Ali | group A
+
+Constraints enforced:
+- No two courses that share a student group meet at the same time.
+- No instructor teaches two courses at the same time.
+- No room holds two courses at the same time.
+- Lab courses use LAB-1. Lectures use LH-101 or LH-102.
+- Dr. Ali is not available on Monday.
+- Dr. Sara is not available on Thursday.
+- Dr. Omar teaches only at 08:00 or 10:00.
+- Dr. Noor is not available on Wednesday.
+
+No conflicts detected.
